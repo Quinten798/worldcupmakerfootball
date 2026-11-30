@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY WORLD CUP — Eigen WK</title>
+<style>
+:root{--bg:#071426;--panel:#10233d;--panel2:#142b49;--line:#29415f;--text:#f4f7fb;--muted:#a9bad0;--accent:#55d6a0;--gold:#ffd36a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#16345a 0,#071426 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:30px 18px 22px;text-align:center;border-bottom:1px solid #203955;background:#071426cc}
+.logo{font-size:clamp(28px,6vw,48px);font-weight:900;letter-spacing:2px}.logo span{color:var(--accent)}
+header p{color:var(--muted);margin:5px 0 0}.wrap{max-width:1120px;margin:auto;padding:20px 16px 60px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:10px 15px;border-radius:12px;white-space:nowrap;cursor:pointer;font-weight:700}.tab.active{background:var(--accent);color:#062018;border-color:var(--accent)}
+section{display:none}section.active{display:block}.card{background:linear-gradient(145deg,var(--panel),#0d1d33);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 16px;box-shadow:0 12px 30px #0002}
+h2{margin:0 0 12px;font-size:22px}h3{margin:0 0 10px}.muted{color:var(--muted)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:#062018;font-weight:800;cursor:pointer}.secondary{background:#203a59;color:var(--text);border:1px solid var(--line)}.danger{background:#633342;color:#fff}.small{padding:7px 10px;font-size:13px}
+input,select{background:#08182b;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0}input[type=number]{width:62px}.team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.team-input{display:flex;gap:8px;align-items:center;background:#0a1a2e;padding:8px;border-radius:10px;border:1px solid #1c3552}.team-input input{width:100%}.group-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.group{background:#0a1a2e;border:1px solid var(--line);border-radius:13px;padding:13px}.group table{width:100%;border-collapse:collapse;font-size:13px}.group td,.group th{text-align:left;padding:5px 3px;border-bottom:1px solid #203955}.group th{color:var(--muted);font-weight:600}.match{display:grid;grid-template-columns:1fr 54px 15px 54px 1fr;gap:6px;align-items:center;padding:10px 0;border-bottom:1px solid #203955}.match:last-child{border:0}.match .home{text-align:right}.match .away{text-align:left}.score{width:52px;text-align:center}.stage-title{margin:22px 0 8px;color:var(--gold);font-size:17px}.badge{display:inline-block;background:#203a59;border-radius:30px;padding:3px 9px;color:#d9e7f7;font-size:12px}.notice{padding:12px;border:1px dashed #45617e;border-radius:12px;color:var(--muted);margin-top:10px}.champion{text-align:center;padding:24px}.champion .cup{font-size:56px}.champion strong{display:block;font-size:27px;color:var(--gold)}footer{text-align:center;color:var(--muted);padding:15px;font-size:12px}
+@media(max-width:520px){.match{grid-template-columns:1fr 43px 10px 43px 1fr;font-size:13px}.score{width:42px;padding:7px 2px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="logo">MY <span>WORLD CUP</span> 🏆</div><p>Jouw toernooi. Jouw landen. Jouw uitslagen.</p></header>
+<div class="wrap">
+<nav class="tabs">
+<button class="tab active" data-tab="setup">1. Teams</button><button class="tab" data-tab="groups">2. Groepen</button><button class="tab" data-tab="matches">3. Wedstrijden</button><button class="tab" data-tab="knockout">4. Knock-out</button>
+</nav>
+<section id="setup" class="active">
+<div class="card"><h2>🌍 Stel je 48 landen samen</h2><p class="muted">Vervang de landen door je eigen keuzes. Je kunt alle namen aanpassen.</p><div class="row" style="margin-bottom:14px"><button id="randomTeams" class="secondary">Willekeurige landen</button><button id="saveTeams">Teams opslaan</button></div><div id="teamGrid" class="team-grid"></div><div class="notice">Tip: gebruik bijvoorbeeld landen als België, Nederland, Brazilië, Frankrijk en Argentinië.</div></div>
+</section>
+<section id="groups">
+<div class="card"><h2>🎲 Groepsindeling</h2><p class="muted">48 landen worden verdeeld over 12 groepen van 4.</p><div class="row"><button id="drawGroups">Loot de groepen</button><button id="clearGroups" class="secondary">Opnieuw instellen</button></div><div id="groupArea" class="notice">Stel eerst je landen samen en klik op ‘Loot de groepen’.</div></div>
+</section>
+<section id="matches">
+<div class="card"><h2>⚽ Groepswedstrijden</h2><p class="muted">Vul zelf de uitslagen in. De standen worden automatisch bijgewerkt.</p><div id="matchArea" class="notice">Loot eerst de groepen.</div></div>
+</section>
+<section id="knockout">
+<div class="card"><h2>🏆 Knock-outfase</h2><p class="muted">De eerste twee uit elke groep en de acht beste nummers drie gaan door. Vul de uitslagen zelf in.</p><div class="row"><button id="makeKO">Maak knock-outschema</button><button id="resetKO" class="secondary">Wis knock-outfase</button></div><div id="koArea" class="notice">Speel eerst alle groepswedstrijden en maak daarna het knock-outschema.</div></div>
+</section>
+<footer>MY WORLD CUP • Een eigen WK-simulator</footer>
+</div>
+<script>
+const defaults=["België","Nederland","Frankrijk","Duitsland","Spanje","Portugal","Engeland","Italië","Brazilië","Argentinië","Uruguay","Colombia","Mexico","Verenigde Staten","Canada","Japan","Zuid-Korea","Australië","Marokko","Senegal","Ghana","Ivoorkust","Egypte","Tunesië","Zwitserland","Oostenrijk","Kroatië","Denemarken","Zweden","Noorwegen","Polen","Oekraïne","Turkije","Servië","Tsjechië","Schotland","Wales","Griekenland","Chili","Ecuador","Peru","Costa Rica","Jamaica","Nieuw-Zeeland","Iran","Saudi-Arabië","Qatar","Kameroen"];
+let teams=[...defaults], groups=[], results={}, koRounds=[];
+const $=id=>document.getElementById(id);
+function renderTeams(){ $("teamGrid").innerHTML=teams.map((t,i)=>`<label class="team-input"><span class="muted">${String(i+1).padStart(2,"0")}</span><input aria-label="Land ${i+1}" data-team="${i}" value="${esc(t)}"></label>`).join("");}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function readTeams(){document.querySelectorAll("[data-team]").forEach(x=>teams[+x.dataset.team]=x.value.trim()||`Land ${+x.dataset.team+1}`);}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function switchTab(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$("teamGrid").addEventListener("input",e=>{if(e.target.dataset.team!==undefined)teams[+e.target.dataset.team]=e.target.value;});
+$("randomTeams").onclick=()=>{teams=shuffle(defaults);renderTeams();};
+$("saveTeams").onclick=()=>{readTeams();alert("Je 48 landen zijn klaar!");};
+$("drawGroups").onclick=()=>{readTeams();groups=Array.from({length:12},(_,i)=>({name:String.fromCharCode(65+i),teams:[]}));shuffle(teams).forEach((t,i)=>groups[Math.floor(i/4)].teams.push(t));results={};koRounds=[];renderGroups();renderMatches();$("koArea").innerHTML="Maak eerst alle groepswedstrijden af.";switchTab("groups");};
+$("clearGroups").onclick=()=>{groups=[];results={};koRounds=[];$("groupArea").innerHTML="Loot opnieuw wanneer je klaar bent.";$("matchArea").innerHTML="Loot eerst de groepen.";$("koArea").innerHTML="Loot eerst de groepen.";};
+function stats(group){let s=group.teams.map(t=>({t,p:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}));for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){let id=`${group.name}-${i}-${j}`,r=results[id];if(!r||r.a===""||r.b==="")continue;let a=+r.a,b=+r.b,x=s[i],y=s[j];x.p++;y.p++;x.gf+=a;x.ga+=b;y.gf+=b;y.ga+=a;if(a>b){x.w++;x.pts+=3;y.l++;}else if(a<b){y.w++;y.pts+=3;x.l++;}else{x.d++;y.d++;x.pts++;y.pts++;}}return s.sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);}
+function renderGroups(){if(!groups.length){$("groupArea").innerHTML="Loot eerst de groepen.";return;}$("groupArea").className="group-grid";$("groupArea").innerHTML=groups.map(g=>`<div class="group"><h3>Groep ${g.name}</h3><ol>${g.teams.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>`).join("");}
+function renderMatches(){if(!groups.length)return;$("matchArea").className="";$("matchArea").innerHTML=groups.map(g=>{let rows="";for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){let id=`${g.name}-${i}-${j}`,r=results[id]||{a:"",b:""};rows+=`<div class="match"><span class="home">${esc(g.teams[i])}</span><input class="score" type="number" min="0" max="30" data-id="${id}" data-side="a" value="${r.a}"><span>–</span><input class="score" type="number" min="0" max="30" data-id="${id}" data-side="b" value="${r.b}"><span class="away">${esc(g.teams[j])}</span></div>`;}let st=stats(g);return `<div class="card"><h3>Groep ${g.name}</h3>${rows}<h3 style="margin-top:15px">Stand</h3><table><tr><th>Land</th><th>GS</th><th>DS</th><th>P</th></tr>${st.map(x=>`<tr><td>${esc(x.t)}</td><td>${x.p}</td><td>${x.gf-x.ga}</td><td><b>${x.pts}</b></td></tr>`).join("")}</table></div>`;}).join("");}
+$("matchArea").addEventListener("change",e=>{if(e.target.dataset.id){let id=e.target.dataset.id;results[id]=results[id]||{a:"",b:""};results[id][e.target.dataset.side]=e.target.value;renderMatches();}});
+function allGroupMatchesDone(){return groups.length===12&&groups.every(g=>{for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){let r=results[`${g.name}-${i}-${j}`];if(!r||r.a===""||r.b==="")return false;}return true;});}
+function qualified(){let top=[],third=[];groups.forEach(g=>{let s=stats(g);top.push(s[0],s[1]);third.push(s[2]);});third.sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);return [...top,...third.slice(0,8)].map(x=>x.t);}
+function renderKO(){if(!koRounds.length){$("koArea").innerHTML="Maak eerst alle groepswedstrijden af en klik op ‘Maak knock-outschema’.";return;}let labels=["Ronde van 32","Ronde van 16","Kwartfinales","Halve finales","Finale"];$("koArea").innerHTML=koRounds.map((round,ri)=>`<div class="stage-title">${labels[ri]}</div><div class="card">${round.map((m,mi)=>`<div class="match"><span class="home">${esc(m.a)}</span><input class="score" type="number" min="0" data-round="${ri}" data-match="${mi}" data-side="a" value="${m.sa??""}"><span>–</span><input class="score" type="number" min="0" data-round="${ri}" data-match="${mi}" data-side="b" value="${m.sb??""}"><span class="away">${esc(m.b)}</span></div>`).join("")}</div>`).join("")+(koRounds[4]?.[0]?.winner?`<div class="card champion"><div class="cup">🏆</div><span class="muted">WERELDKAMPIOEN</span><strong>${esc(koRounds[4][0].winner)}</strong></div>`:"");}
+$("makeKO").onclick=()=>{if(!allGroupMatchesDone()){alert("Vul eerst alle 72 groepswedstrijden in.");return;}let q=shuffle(qualified());koRounds=[Array.from({length:16},(_,i)=>({a:q[i*2],b:q[i*2+1]}))];for(let n of [8,4,2,1])koRounds.push(Array.from({length:n},()=>({a:"Winnaar vorige match",b:"Winnaar vorige match"})));renderKO();switchTab("knockout");};
+$("resetKO").onclick=()=>{koRounds=[];renderKO();};
+$("koArea").addEventListener("change",e=>{let el=e.target;if(el.dataset.round===undefined)return;let r=+el.dataset.round,m=+el.dataset.match,side=el.dataset.side;koRounds[r][m][side==="a"?"sa":"sb"]=el.value;let match=koRounds[r][m];if(match.sa!==undefined&&match.sa!==""&&match.sb!==undefined&&match.sb!==""){if(+match.sa===+match.sb){match.winner=null;alert("Bij een gelijkspel moet je voor deze demo een winnaar kiezen door de score aan te passen.");}else{match.winner=+match.sa>+match.sb?match.a:match.b;if(r<4){let next=koRounds[r+1][Math.floor(m/2)];if(m%2===0)next.a=match.winner;else next.b=match.winner;}}}for(let k=r+1;k<koRounds.length;k++)koRounds[k].forEach(x=>{x.sa="";x.sb="";x.winner=null;});renderKO();});
+renderTeams();
+</script>
+</body></html>
